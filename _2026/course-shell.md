@@ -266,18 +266,20 @@ search for programs when it is given a command:
 ```console
 missing:~$ echo $PATH
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-missing:~$ which echo
-/bin/echo
-missing:~$ /bin/echo $PATH
-/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+missing:~$ which date
+/bin/date
+missing:~$ /bin/date
+Tue Nov 29 13:45:00 UTC 2026
 ```
 
-When we run the `echo` command, the shell sees that it should execute
-the program `echo`, and then searches through the `:`-separated list of
+When we run the `date` command, the shell sees that it should execute
+the program `date`, and then searches through the `:`-separated list of
 directories in `$PATH` for a file by that name. When it finds it, it
 runs it (assuming the file is _executable_; more on that later). We can
 find out which file is executed for a given program name using the
-`which` program. We can also bypass `$PATH` entirely by giving the
+`which` program. Note that `which` only searches `$PATH`, so it will not
+report shell builtins such as `echo`; use `type -a echo` to see all
+meanings of a command. We can also bypass `$PATH` entirely by giving the
 _path_ to the file we want to execute.
 
 This also gives a clue for how we can determine _all_ the programs we're
