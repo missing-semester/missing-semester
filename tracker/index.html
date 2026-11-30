@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Missing Semester 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study
+   IDEA a survey map: the course is a route of nine stations across January
+   PICTURE the route band, stations filled as lectures are finished
+   COLOUR sea #bfe3ee, land #fbfbf2, contour brown, ink, route magenta
+   TYPE Overpass 800 + Overpass, Overpass Mono for code
+   LAYOUT route band on top; below, contents rail left and reader right; phone stacks */
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123240);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--soft:light-dark(#4d6570,#9fb6bf);--brown:light-dark(#a8551b,#e39a62);--route:light-dark(#d6127e,#ff5cad);--line:light-dark(#d9d6c4,#24414e);--code:light-dark(#eef3ec,#13303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--sea);padding-block:28px 22px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;max-width:1240px;margin:auto}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--soft);margin:6px 0 0}
+.score{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1;white-space:nowrap}
+.score small{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-top:4px}
+.route{position:relative;max-width:1240px;margin:22px auto 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.route::before{content:"";position:absolute;left:5.5%;right:5.5%;top:21px;border-top:3px dashed var(--brown)}
+.route .fill{position:absolute;left:5.5%;top:20px;height:5px;background:var(--route);border-radius:3px;transition:width .4s}
+.st{position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px;text-align:center}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--land);border:3px solid var(--brown);display:grid;place-items:center;font-weight:800;font-size:16px;z-index:1}
+.st.done .dot{background:var(--route);border-color:var(--route);color:#fff}
+.st.cur .dot{outline:4px solid var(--ink);outline-offset:2px}
+.st .d{font-size:13px;font-weight:600;white-space:nowrap}
+.st .n{font-size:13px;line-height:1.25;color:var(--soft)}
+.st:hover .dot{transform:scale(1.08)}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding-block:32px 64px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+aside h3{font-size:14px;margin:0 0 8px;color:var(--brown)}
+aside a{display:block;color:var(--soft);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+aside a.h3{padding-left:22px;font-size:13px}
+aside a:hover{color:var(--ink);border-color:var(--route)}
+textarea{width:100%;min-height:140px;font:15px/1.5 Overpass,sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:6px;background:var(--land);color:var(--ink);margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.btn{font:600 15px Overpass,sans-serif;padding:10px 16px;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.main{background:var(--route);border-color:var(--route);color:#fff}
+.btn:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tab{font:700 15px Overpass,sans-serif;background:none;border:0;color:var(--soft);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--route)}
+article h1{font-size:clamp(30px,4vw,42px);margin-bottom:4px}
+article h2,#doc h1{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:36px 0 8px;line-height:1.2}
+#doc h2{font-size:21px;margin:28px 0 6px}
+#doc h3{font-size:18px;margin:22px 0 6px}
+#doc{max-width:72ch}
+#doc a,#ex a{color:var(--brown)}
+pre{overflow-x:auto;background:var(--code);padding:14px;border-radius:6px;font-size:14px;line-height:1.5}
+code{font:14px "Overpass Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px}
+blockquote{border-left:3px solid var(--brown);margin:0;padding-left:14px;color:var(--soft)}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left}
+#ex{max-width:72ch}
+#ex>ol>li,#ex>ul>li{list-style:none;position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line)}
+#ex li input.ck{position:absolute;left:4px;top:15px;width:22px;height:22px;accent-color:var(--route)}
+#ex li.ok>*:not(input){opacity:.55}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:20px}aside{position:static;max-height:none}aside .toc{display:none}.st .n{display:none}.dot{width:34px;height:34px;font-size:14px}.route::before{top:16px}.route .fill{top:15px}}
+@media(max-width:480px){.st .d{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="pad">
+  <div class="top">
+    <div><h1>Missing Semester 2026</h1><p class="sub">Nine lectures, January 12–23. Read, do the exercises, mark each stop done.</p></div>
+    <div class="score" id="score">0 / 9<small>lectures done</small></div>
+  </div>
+  <div class="route" id="route"><div class="fill" id="fill"></div></div>
+</header>
+
+<main class="pad">
+  <aside>
+    <div class="toc"><h3>In this lecture</h3><nav id="toc"></nav></div>
+    <h3 style="margin-top:24px">My notes</h3>
+    <textarea id="notes" placeholder="Key commands, questions, things to try…"></textarea>
+  </aside>
+  <article>
+    <div class="st-head" style="color:var(--brown);font-weight:700" id="when"></div>
+    <h1 id="title">Loading…</h1>
+    <p class="sub" id="desc"></p>
+    <div class="meta">
+      <button class="btn main" id="done">Mark as done</button>
+      <a class="btn" id="vid" target="_blank" rel="noopener">Watch the lecture video</a>
+      <span id="exc" class="sub" style="margin:0"></span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-doc" aria-selected="true">Lecture notes</button>
+      <button class="tab" role="tab" id="t-ex" aria-selected="false">Exercises</button>
+    </div>
+    <div id="doc"></div>
+    <div id="ex" hidden></div>
+    <div class="nav"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+  </article>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let L=[],i=0,S={done:{},ex:{},notes:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ms26')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ms26',JSON.stringify(S))}catch(e){}};
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const short=['Shell','Command line','Dev tools','Debugging','Git','Shipping','Agents','Beyond code','Code quality'];
+const slugify=s=>s.toLowerCase().replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-');
+
+function route(){
+  const r=$('route');r.querySelectorAll('.st').forEach(e=>e.remove());
+  L.forEach((l,k)=>{const b=document.createElement('button');b.className='st'+(S.done[l.slug]?' done':'')+(k===i?' cur':'');
+    b.innerHTML=`<span class="dot">${k+1}</span><span class="d">${esc(fmt(l.date).replace(/^\w+, /,''))}</span><span class="n">${short[k]}</span>`;
+    b.title=l.title;b.onclick=()=>go(k);r.appendChild(b)});
+  const n=L.filter(l=>S.done[l.slug]).length;
+  $('score').firstChild.nodeValue=n+' / '+L.length;
+  let last=-1;L.forEach((l,k)=>{if(S.done[l.slug])last=k});
+  $('fill').style.width=last<1?'0':(89*last/(L.length-1))+'%';
+}
+function exCount(){const l=L[i],m=S.ex[l.slug]||{},t=$('ex').querySelectorAll('input.ck').length;
+  $('exc').textContent=t?`${Object.values(m).filter(Boolean).length} of ${t} exercises done`:''}
+function tab(x){$('t-doc').setAttribute('aria-selected',x==='doc');$('t-ex').setAttribute('aria-selected',x==='ex');$('doc').hidden=x!=='doc';$('ex').hidden=x!=='ex'}
+function go(k,keepTab){
+  i=Math.max(0,Math.min(L.length-1,k));const l=L[i];
+  if(location.hash!=='#'+l.slug)history.replaceState(null,'','#'+l.slug);
+  $('when').textContent=`Lecture ${i+1} · ${fmt(l.date)}, 2026`;
+  $('title').textContent=l.title;$('desc').textContent=l.desc;
+  $('vid').href='https://www.youtube.com/watch?v='+encodeURIComponent(l.video);
+  $('done').textContent=S.done[l.slug]?'Done ✓ (undo)':'Mark as done';
+  $('done').classList.toggle('main',!S.done[l.slug]);
+  const doc=$('doc');doc.innerHTML=marked.parse(l.md);
+  doc.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.replaceWith(w);w.appendChild(t)});
+  const toc=$('toc');toc.innerHTML='';
+  doc.querySelectorAll('h1,h2').forEach(h=>{h.id='s-'+slugify(h.textContent);const a=document.createElement('a');a.textContent=h.textContent;a.href='#';if(h.tagName==='H2')a.className='h3';
+    a.onclick=e=>{e.preventDefault();tab('doc');h.scrollIntoView({behavior:'smooth'})};toc.appendChild(a)});
+  doc.querySelectorAll('a[href^="#"]').forEach(a=>{const s=a.getAttribute('href').slice(1),k=L.findIndex(x=>x.slug===s);if(k>=0)a.onclick=e=>{e.preventDefault();go(k)}});
+  const ex=$('ex');ex.innerHTML=l.ex?marked.parse(l.ex):'<p class="sub">No exercises for this lecture.</p>';
+  const m=S.ex[l.slug]||(S.ex[l.slug]={});
+  ex.querySelectorAll(':scope>ol>li,:scope>ul>li').forEach((li,n)=>{const c=document.createElement('input');c.type='checkbox';c.className='ck';c.id='ex-'+n;c.checked=!!m[n];li.classList.toggle('ok',c.checked);
+    c.onchange=()=>{m[n]=c.checked;li.classList.toggle('ok',c.checked);save();exCount()};li.prepend(c)});
+  $('t-ex').textContent=`Exercises (${ex.querySelectorAll('input.ck').length})`;
+  $('notes').value=S.notes[l.slug]||'';
+  $('prev').disabled=i===0;$('next').disabled=i===L.length-1;
+  $('prev').textContent=i?'← '+short[i-1]:'← Previous';$('next').textContent=i<L.length-1?short[i+1]+' →':'Next →';
+  if(!keepTab){tab('doc');window.scrollTo(0,0)}
+  route();exCount();
+}
+$('t-doc').onclick=()=>tab('doc');$('t-ex').onclick=()=>tab('ex');
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+$('done').onclick=()=>{const s=L[i].slug;S.done[s]=!S.done[s];save();go(i,true)};
+$('notes').oninput=e=>{S.notes[L[i].slug]=e.target.value;save()};
+const fromHash=()=>{const k=L.findIndex(l=>'#'+l.slug===location.hash);return k};
+window.addEventListener('hashchange',()=>{const k=fromHash();if(k>=0&&k!==i)go(k)});
+fetch('lectures.json').then(r=>r.json()).then(d=>{L=d;const k=fromHash();
+  go(k>=0?k:Math.max(0,L.findIndex(l=>!S.done[l.slug])))}).catch(()=>{$('title').textContent='Could not load the lectures.'});
+}
+</script>
+
+</body></html>
