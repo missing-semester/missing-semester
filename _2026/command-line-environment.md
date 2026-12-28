@@ -920,7 +920,8 @@ cat out.txt
 
 ## Remote Machines (SSH)
 
-Install a Linux virtual machine (or use an already existing one) for these exercises. If you are not familiar with virtual machines check out [this](https://hibbard.eu/install-ubuntu-virtual-box/) tutorial for installing one.
+Install a Linux virtual machine (or use an already existing one) for these exercises. If you are viewing this page on a machine that is already running Linux, you are awesome and do not need to make a VM. 
+If you are not familiar with virtual machines check out [this](https://hibbard.eu/install-ubuntu-virtual-box/) tutorial for installing one.
 
 1. Go to `~/.ssh/` and check if you have a pair of SSH keys there. If not, generate them with `ssh-keygen -a 100 -t ed25519`. It is recommended that you use a password and use `ssh-agent`, more info [here](https://www.ssh.com/ssh/agent).
 
@@ -936,7 +937,7 @@ Install a Linux virtual machine (or use an already existing one) for these exerc
 
 1. Use `ssh-copy-id vm` to copy your ssh key to the server.
 
-1. Start a webserver in your VM by executing `python -m http.server 8888`. Access the VM webserver by navigating to `http://localhost:9999` in your machine.
+1. Start a webserver in your VM (or your linux machine) by executing `python -m http.server 8888`. Access the VM webserver by navigating to `http://localhost:9999` in a browser on that same machine.
 
 1. Edit your SSH server config by doing `sudo vim /etc/ssh/sshd_config` and disable password authentication by editing the value of `PasswordAuthentication`. Disable root login by editing the value of `PermitRootLogin`. Restart the `ssh` service with `sudo service sshd restart`. Try sshing in again.
 
