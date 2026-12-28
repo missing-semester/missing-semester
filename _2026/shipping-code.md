@@ -115,13 +115,15 @@ $ which python
 /home/missingsemester/venv/bin/python
 $ which pip
 /home/missingsemester/venv/bin/pip
-$ python -c 'import requests; print(requests.__path__)'
-['/home/missingsemester/venv/lib/python3.11/site-packages/requests']
-
 $ pip list
 Package Version
 ------- -------
 pip     24.0
+
+$ pip install requests
+...
+$ python -c 'import requests; print(requests.__path__)'
+['/home/missingsemester/venv/lib/python3.12/site-packages/requests']
 ```
 
 You can think of an environment as an entire standalone version of the language runtime with its own set of installed packages.
@@ -625,7 +627,7 @@ For HTTP-based APIs, the [OpenAPI specification](https://www.openapis.org/) (for
 
 # Exercises
 
-1. Save your environment with `printenv` to a file, create a venv, activate it, `printenv` to another file and `diff before.txt after.txt`. What changed in the environment? Why does the shell prefer the venv? (Hint: look at `$PATH` before and after activation.) Run `which deactivate` and reason about what the deactivate bash function is doing.
+1. Save your environment with `printenv` to a file, create a venv, activate it, `printenv` to another file and `diff before.txt after.txt`. What changed in the environment? Why does the shell prefer the venv? (Hint: look at `$PATH` before and after activation.) In Bash, run `declare -f deactivate` to inspect the function. Which changes does it undo?
 1. Create a Python package with a `pyproject.toml` and install it in a virtual environment. Create a lockfile and inspect it.
 1. Install Docker and use it to build the Missing Semester class website locally using docker compose.
 1. Write a Dockerfile for a simple Python application. Then write a `docker-compose.yml` that runs your application alongside a Redis cache.
